@@ -1,0 +1,5 @@
+/target
+
+# Puzzle inputs are personal and the author asks that they not be shared.
+/inputs/*
+!/inputs/.gitkeep
