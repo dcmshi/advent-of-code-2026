@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs the same lint checks as CI before every commit.
+# Skip once with: git commit --no-verify
+
+set -e
+
+echo "pre-commit: cargo fmt --check"
+if ! cargo fmt --check >/dev/null; then
+    echo "pre-commit: formatting is off. Run 'cargo fmt', then 'git add' and commit again." >&2
+    exit 1
+fi
+
+echo "pre-commit: cargo clippy"
+cargo clippy --all-targets --quiet -- -D warnings

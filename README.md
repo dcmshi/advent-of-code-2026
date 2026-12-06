@@ -22,6 +22,17 @@ Everyone gets a different puzzle input, so downloading it needs your login.
 
 3. Open a new terminal.
 
+## One-time setup: pre-commit hook
+
+`.githooks/pre-commit` runs `cargo fmt --check` and `cargo clippy` before each commit, so problems
+show up locally instead of failing on GitHub. Turn it on once per clone:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+To commit work in progress anyway, use `git commit --no-verify`.
+
 If you'd rather skip this, paste the input from `https://adventofcode.com/2026/day/N/input` into `inputs/dayXX.txt` yourself.
 
 ## Each day
@@ -45,11 +56,10 @@ If you'd rather skip this, paste the input from `https://adventofcode.com/2026/d
    ```
 
 4. Part 2 unlocks: do the same with `part2` and `part2_example`.
-5. Before committing, tidy up and push (GitHub runs the same checks):
+5. Commit and push. The pre-commit hook checks formatting and lints; if it complains about
+   formatting, run `cargo fmt` and commit again.
 
    ```powershell
-   cargo fmt
-   cargo clippy --all-targets
    git add -A; git commit -m "Day 2"; git push
    ```
 
