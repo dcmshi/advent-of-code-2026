@@ -1,11 +1,34 @@
 // https://adventofcode.com/2026/day/1
 
-fn part1(_input: &str) -> u64 {
-    todo!()
+use std::collections::HashMap;
+
+fn part1(input: &str) -> u64 {
+    let mut counts: HashMap<u64, usize> = HashMap::new();
+
+    for line in input.lines() {
+        let n: u64 = line.parse().unwrap();
+        *counts.entry(n).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec<(u64, usize)> = counts.into_iter().collect();
+    pairs.sort_by_key(|&(_id, count)| count);
+    pairs.reverse();
+
+    pairs[0].0 * pairs[1].0 * pairs[2].0
 }
 
-fn part2(_input: &str) -> u64 {
-    todo!()
+fn part2(input: &str) -> u64 {
+    let mut counts: HashMap<u64, usize> = HashMap::new();
+
+    for line in input.lines() {
+        let n: u64 = line.parse().unwrap();
+        *counts.entry(n).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec<(u64, usize)> = counts.into_iter().collect();
+    pairs.sort_by_key(|&(_id, count)| count);
+
+    pairs[0].0 * pairs[1].0 * pairs[2].0
 }
 
 fn main() {
@@ -49,8 +72,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "unlocks after part 1: fill in the expected answer, then delete this line"]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 0);
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }
